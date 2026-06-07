@@ -2,7 +2,10 @@
 name: note
 description: 一键文字转精美长图——结构化排版 + 小黑猫插图 + 表格 + 金句。触发词：/便签 或 /note。
 trigger: 便签, note, 生成图片, 做成图片, 转成图片, 导出图片
+version: 1.0.0
 ---
+
+> **版本 1.0.0** | 更新日志见仓库 `CHANGELOG.md`
 
 # 便签 Skill — 一键文字转图片
 
@@ -138,6 +141,39 @@ cd /Users/yuandan/Desktop/Text_Note/note_skill && python3 main.py -f /tmp/note_s
 ### 输出
 17. **只输出 JPG**：不输出 PNG，减少文件数
 18. **文件命名**：`{标题前12字}_{月}月{日}日.jpg`
+
+## 首次使用配置
+
+新用户从 GitHub 克隆后，需要完成以下配置：
+
+### 1. 下载字体
+
+```bash
+cd note_skill && bash setup_fonts.sh
+```
+
+### 2. 配置插图 API（可选，不配图可跳过）
+
+插图功能需要豆包 Seedream API。在 `note_skill/` 目录下创建 `config.json`：
+
+```json
+{
+  "image_api_key": "你的火山方舟 ark-xxx key",
+  "image_model": "doubao-seedream-4-0-250828"
+}
+```
+
+获取 Key：[火山方舟控制台](https://console.volcengine.com/ark) → API Key 管理 → 创建 Key → 开通 Seedream 4.0 推理接入点。
+
+**不配图不影响文字排版功能**——插图是可选模块，没有 Key 时 Skill 自动跳过生图，只输出纯文字长图。
+
+### 3. 安装依赖
+
+```bash
+pip3 install -r note_skill/requirements.txt
+```
+
+---
 
 ## 禁止事项
 
