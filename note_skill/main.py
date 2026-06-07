@@ -655,14 +655,21 @@ class NoteRenderer:
         if analyzer.is_short_text():
             total_height = min(total_height, 1920)
 
-        # 创建画布
-        img = Image.new("RGBA", (self.width, total_height), (255, 255, 255, 255))
+        # 创建画布（先给足高度，后面裁剪）
+        img = Image.new("RGBA", (self.width, total_height + 500), (255, 255, 255, 255))
         draw = ImageDraw.Draw(img)
 
         # 绘制各层
         y = self._draw_header(draw, layout, analysis, weather, analyzer.is_short_text())
         y = self._draw_sections(draw, layout, sections, y, img)
-        self._draw_footer(draw, layout, total_height, img)
+
+        # 页尾紧贴正文
+        footer_y = y + 10
+        self._draw_footer_at(draw, layout, footer_y, img)
+
+        # 实际所需高度（裁剪掉多余空白）
+        actual_height = footer_y + 35
+        img = img.crop((0, 0, self.width, actual_height))
 
         # 输出：仅 JPG，文件名 = 主题_月日
         now = datetime.now()
@@ -683,7 +690,8 @@ class NoteRenderer:
         jpg_path = OUTPUT_DIR / filename
 
         # RGB 转换
-        img_rgb = Image.new("RGB", (self.width, total_height), (255, 255, 255))
+        h = img.size[1]
+        img_rgb = Image.new("RGB", (self.width, h), (255, 255, 255))
         img_rgb.paste(img, mask=img.split()[3])
         img_rgb.save(str(jpg_path), "JPEG", quality=95, dpi=(layout.dpi, layout.dpi))
 
@@ -1055,9 +1063,9 @@ class NoteRenderer:
         y += layout.para_spacing
         return y
 
-    # ── 页尾绘制 ─────────────────────────────────────────
-    def _draw_footer(self, draw, layout, total_height, img=None):
-        footer_y = total_height - 54 - layout.footer_height
+    # ── 页尾绘制（紧跟正文）─────────────────────────────
+    def _draw_footer_at(self, draw, layout, footer_y, img=None):
+        """在指定 y 位置绘制页尾：分隔线 + 头像 + 文字"""
         pad = layout.padding
 
         # 细分割线
