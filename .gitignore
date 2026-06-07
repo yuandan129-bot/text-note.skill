@@ -1,0 +1,14 @@
+# 字体文件（太大，用户自行下载 MiSans）
+note_skill/MiSans/
+note_skill/fonts/
+
+# 输出图片
+note_skill/output/*.jpg
+note_skill/output/*.png
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
