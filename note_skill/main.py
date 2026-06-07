@@ -647,7 +647,7 @@ class NoteRenderer:
         section_heights = self._measure_sections(sections, layout, temp_draw)
         body_height = sum(section_heights)
 
-        footer_gap = 80  # 正文结束到页尾分隔线的固定间距
+        footer_gap = 54  # 正文结束到页尾分隔线的固定间距
         total_height = int(layout.padding + layout.header_height +
                            body_height + footer_gap + layout.footer_height)
 
@@ -1057,7 +1057,7 @@ class NoteRenderer:
 
     # ── 页尾绘制 ─────────────────────────────────────────
     def _draw_footer(self, draw, layout, total_height, img=None):
-        footer_y = total_height - 80 - layout.footer_height
+        footer_y = total_height - 54 - layout.footer_height
         pad = layout.padding
 
         # 细分割线

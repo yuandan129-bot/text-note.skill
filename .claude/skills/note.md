@@ -118,7 +118,7 @@ cd /Users/yuandan/Desktop/Text_Note/note_skill && python3 main.py -f /tmp/note_s
 |------|-----|------|
 | 页头文字→分隔线 | 42px | 固定 |
 | 分隔线→正文/标题 | 60px | 固定 |
-| 正文结束→页尾分隔线 | 80px | 固定 |
+| 正文结束→页尾分隔线 | 54px | 固定 |
 | 段落间 | 0.8×行高 ≈41px | 统一，含表格上下 |
 | 页尾总高度 | 50px | 固定 |
 
