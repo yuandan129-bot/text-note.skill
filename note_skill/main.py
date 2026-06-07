@@ -663,12 +663,12 @@ class NoteRenderer:
         y = self._draw_header(draw, layout, analysis, weather, analyzer.is_short_text())
         y = self._draw_sections(draw, layout, sections, y, img)
 
-        # 页尾紧贴正文
-        footer_y = y + 10
+        # 页尾：抵消最后一段的 para_spacing，加入 54px 间距
+        footer_y = y - layout.para_spacing + 54
         self._draw_footer_at(draw, layout, footer_y, img)
 
-        # 实际所需高度（裁剪掉多余空白）
-        actual_height = footer_y + 35
+        # 实际高度：页尾内容 + 底部留白 24px
+        actual_height = footer_y + 68
         img = img.crop((0, 0, self.width, actual_height))
 
         # 输出：仅 JPG，文件名 = 主题_月日
