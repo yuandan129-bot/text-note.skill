@@ -52,7 +52,7 @@ PRESETS = {
 }
 
 # 页头/页尾字号统一
-META_SIZE = 20
+META_SIZE = 24
 TITLE_SIZE_DELTA = 8  # 标题比正文大 8px
 
 # ── 色板 ─────────────────────────────────────────────────────
@@ -509,7 +509,7 @@ class LayoutEngine:
         # L4: 强调/金句  → DemiBold + 稍大
         # L5: 标题      → Bold + 最大
 
-        # 页头页尾（统一字号 META_SIZE = 20）
+        # 页头页尾（统一字号 META_SIZE = 24）
         self.header_height = 132
         self.meta_font = font_manager.load(META_SIZE, "regular")
 
@@ -663,12 +663,12 @@ class NoteRenderer:
         y = self._draw_header(draw, layout, analysis, weather, analyzer.is_short_text())
         y = self._draw_sections(draw, layout, sections, y, img)
 
-        # 页尾：抵消最后一段的 para_spacing，加入 54px 间距
-        footer_y = y - layout.para_spacing + 54
+        # 页尾：正文结束 + 140px → 分隔线
+        footer_y = y - layout.para_spacing + 125
         self._draw_footer_at(draw, layout, footer_y, img)
 
-        # 实际高度：页尾内容 + 底部留白 24px
-        actual_height = footer_y + 68
+        # 页尾内容 + 底部留白 200px
+        actual_height = footer_y + 164
         img = img.crop((0, 0, self.width, actual_height))
 
         # 输出：仅 JPG，文件名 = 主题_月日
